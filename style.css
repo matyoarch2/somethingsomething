@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Single+Ink:wght@100..900&display=swap');
+*{
+    box-sizing: border-box;
+    font-family: "Bitcount Single Ink", system-ui;
+    color: white;
+   
+    
+}
+.panels{
+    min-height: 50vh;
+    display: flex;
+    gap: 10px;
+    
+}
+.panel{
+    background-color: aqua;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    transition: flex 0.7s ease-in, font-size 0.4s ease-in,font-weight 0.2s ease;
+    
+}
+.panel.open{
+    flex:5;
+    font-size: 2rem;
+    font-weight: 800;
+}
+@media screen and (max-width:500px) {
+    .create{
+        display: none;
+    }
+}

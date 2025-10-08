@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="panels" onclick="toggleOpen(event)"></header>
+    
+    <script>
+        const myPanel = [
+            { word:"building" ,photo:"https://images.unsplash.com/photo-1759224005115-cc3c38202a9d?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+            {word: "infrastructure", photo:"https://images.unsplash.com/photo-1536099629323-44806c1ea264?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aGlnaHdheXxlbnwwfHwwfHx8MA%3D%3D"},
+            {word: "technology", photo:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHRlY2hub2xvZ3l8ZW58MHx8MHx8fDA%3D"},
+            {word:"tourism", photo:"https://images.unsplash.com/photo-1519922639192-e73293ca430e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dG91cmlzbXxlbnwwfHwwfHx8MA%3D%3D"},
+            {word:"nature", photo:"https://images.unsplash.com/photo-1609137144813-7d9921338f24?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dG91cmlzbXxlbnwwfHwwfHx8MA%3D%3D"}
+        ]
+        myPanel.forEach(obj => document.querySelector(".panels").innerHTML+=`<div class="panel" >${obj.word}</div>`)
+        const panelList = document.querySelectorAll(".panel")
+        panelList.forEach((obj, i) => obj.style.backgroundImage = `url(${myPanel[i].photo})`)
+        panelList[0].classList.add("create")
+        const toggleOpen = (e) => panelList.forEach((obj) => e.target === obj ? obj.classList.toggle("open") : obj.classList.remove("open"))
+        
+    </script>
+</body>
+</html>
